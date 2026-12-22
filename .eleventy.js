@@ -1,10 +1,12 @@
 const path = require("path");
 const yaml = require("js-yaml");
-const pluginRss = require("@11ty/eleventy-plugin-rss");
-const dateToRfc3339 = require("@11ty/eleventy-plugin-rss/src/dateRfc3339.js");
-const getNewestCollectionItemDate = require("@11ty/eleventy-plugin-rss/src/getNewestCollectionItemDate.js");
-const convertHtmlToAbsoluteUrls = require("@11ty/eleventy-plugin-rss/src/htmlToAbsoluteUrls.js");
-// eleventy-img v6+ is ESM-only; require() returns the module namespace.
+// eleventy-plugin-rss v3+ and eleventy-img v6+ are ESM-only; require() returns the module namespace.
+const {
+  rssPlugin,
+  dateToRfc3339,
+  getNewestCollectionItemDate,
+  convertHtmlToAbsoluteUrls,
+} = require("@11ty/eleventy-plugin-rss");
 const { default: Image, generateHTML } = require("@11ty/eleventy-img");
 
 module.exports = function (eleventyConfig) {
@@ -13,7 +15,7 @@ module.exports = function (eleventyConfig) {
   eleventyConfig.addDataExtension("yaml", (contents) => yaml.load(contents));
 
   // Plugins
-  eleventyConfig.addPlugin(pluginRss);
+  eleventyConfig.addPlugin(rssPlugin);
 
   // Process .txt files as Liquid templates (for LLM mirror pages)
   eleventyConfig.addExtension("txt", { key: "liquid" });

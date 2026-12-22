@@ -5,14 +5,15 @@
   "devDependencies": {
     "@11ty/eleventy": "^3.1.8",
     "@11ty/eleventy-img": "^7.1.1",
-    "@11ty/eleventy-plugin-rss": "^2.0.0",
-    "@playwright/test": "^1.49.0",
-    "@tailwindcss/forms": "^0.4.0-alpha.2",
-    "@tailwindcss/typography": "^0.5.0-alpha.3",
-    "concurrently": "^9.2.5",
-    "postcss": "^8.5.32",
-    "postcss-cli": "^11.0.1",
-    "prettier-plugin-tailwindcss": "^0.6.14",
+    "@11ty/eleventy-plugin-rss": "^3.1.0",
+    "@playwright/test": "^1.65.1",
+    "@tailwindcss/forms": "^0.5.11",
+    "@tailwindcss/typography": "^0.5.20",
+    "concurrently": "^10.0.7",
+    "postcss": "^8.5.33",
+    "postcss-cli": "^12.0.0",
+    "prettier": "^3.10.3",
+    "prettier-plugin-tailwindcss": "^0.8.1",
     "tailwindcss": "^4.3.5"
   },
   "dependencies": {

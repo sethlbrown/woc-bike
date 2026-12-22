@@ -140,6 +140,8 @@ End-to-end tests live in `tests/e2e/` and cover core user flows:
 
 15 snapshot tests cover all 5 pages at mobile (375px), tablet (768px), and desktop (1280px). Baseline PNGs live in `tests/e2e/__snapshots__/` and are committed to the repo. Snapshots run automatically in CI on every push to `main`.
 
+Shop hours sections (marked `data-hours`) are masked and set to a fixed height, so editing `_data/hours.yml` doesn't need new baselines. `pages.spec.js` checks the hours content instead.
+
 **To update baselines after an intentional visual change:**
 
 1. Make the visual change

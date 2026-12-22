@@ -14,7 +14,9 @@
  *   Actions), then commit the Linux-rendered PNGs as a one-time fix.
  *
  * Dynamic regions (random testimonial, reCAPTCHA) are frozen/masked to
- * prevent height and pixel variance between runs.
+ * prevent height and pixel variance between runs. Shop hours ([data-hours])
+ * are too, so editing _data/hours.yml never needs new baselines. The hours
+ * content itself is checked in pages.spec.js.
  */
 
 const { test, expect } = require("@playwright/test");
@@ -55,6 +57,12 @@ for (const p of pages) {
         if (author) {
           author.textContent = "- Snapshot Author";
         }
+        // Closure notices and added days change the height of the hours
+        // sections, so pin it. The mask below covers their content.
+        document.querySelectorAll("[data-hours]").forEach((el) => {
+          el.style.height = "300px";
+          el.style.overflow = "hidden";
+        });
       });
 
       await expect(page).toHaveScreenshot(`${p.name}-${vp.name}.png`, {
@@ -67,6 +75,8 @@ for (const p of pages) {
           page.locator("#curator-feed-default-feed-layout"),
           // Mask testimonial region (random content; height stabilised above)
           page.locator("#testimonial_quote, #testimonial_author"),
+          // Mask shop hours (edited often; height pinned above)
+          page.locator("[data-hours]"),
         ],
       });
     });

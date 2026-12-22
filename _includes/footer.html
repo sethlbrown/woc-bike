@@ -42,7 +42,7 @@
           </a>
         </div> -->
       </div>
-      <div class="mt-8 w-full sm:col-span-1">
+      <div class="mt-8 w-full sm:col-span-1" data-hours>
         <p class="flex grow-0 font-semibold leading-5 tracking-wider text-gray-100">Hours</p>
         {%- comment %} Hours come from _data/hours.yml. {% endcomment %}
         {%- assign cutoffs = hours.days | map: "last_project" | uniq %}

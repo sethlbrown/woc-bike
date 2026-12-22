@@ -7,6 +7,10 @@
 @source "./*.{html,md}";
 @source "./assets/js/**/*.js";
 
+/* Tailwind v4 only applies hover styles when the primary input can hover, which
+   excludes iPads. Restore the v3 behavior so hover styles work there too. */
+@custom-variant hover (&:hover);
+
 @theme {
   /* Font families */
   --font-sans: "Avenir Next", Helvetica, Arial, sans-serif;

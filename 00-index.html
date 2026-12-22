@@ -8,20 +8,6 @@ credit: "Bike Project Illustration, Paper Cut Out by Olivia Pevec"
 published: true
 ---
 
-<!--
-<div class="w-full mx-auto max-w-7xl p-4 py-16 sm:px-6 lg:px-8 bg-gray-200">
-    <h2 class="text-3xl font-bold text-gray-900 md:text-4xl lg:text-5xl leading-8 lg:w-9/12">We are your
-        Carbondale,
-        Colorado community bicycle program!</h3>
-        <h3 class="text-gray-600 font-semibold text-2xl mt-8">Serving the Roaring Fork Valley since 2009</p>
-            <ul class="text-base py-8 text-gray-800">
-                <li class="list-disc ml-8 py-1">Community bicycle shop</li>
-                <li class="list-disc ml-8 py-1">Workshops</li>
-                <li class="list-disc ml-8 py-1">School programs</li>
-                <li class="list-disc ml-8 py-1">Specialty programs</li>
-                <li class="list-disc ml-8 py-1">Used parts and used bicycle inventory</li>
-            </ul>
-</div>-->
 <div class="mx-auto max-w-7xl bg-white">
   <!-- Header -->
   <div class="relative bg-gray-200 pb-8">
@@ -92,7 +78,10 @@ published: true
     aria-labelledby="contact-heading"
   >
     <h2 class="sr-only" id="contact-heading">Contact us</h2>
-    <div class="grid grid-cols-1 gap-y-8 md:grid-cols-3 md:gap-x-4 md:gap-y-0">
+    <div
+      class="grid grid-cols-1 gap-y-8 md:grid-cols-3 md:gap-x-4 md:gap-y-0"
+      data-hours
+    >
       <!-- Hours come from _data/hours.yml. Edit that file, not this markup. -->
       {%- for d in hours.days %}
       <div

@@ -1,4 +1,11 @@
+const fs = require("fs");
+const path = require("path");
+const yaml = require("js-yaml");
 const { test, expect } = require("@playwright/test");
+
+const hours = yaml.load(
+  fs.readFileSync(path.join(__dirname, "../../_data/hours.yml"), "utf8")
+);
 
 const pages = [
   { url: "/", title: "Home | Carbondale Bike Project" },
@@ -41,4 +48,25 @@ test("programs page renders responsive images", async ({ page }) => {
   await page.goto("/programs/");
   const images = page.locator("picture img");
   await expect(images.first()).toBeVisible();
+});
+
+// Snapshots mask the hours sections, so check their content here.
+test("homepage cards and footer show the hours from hours.yml", async ({ page }) => {
+  await page.goto("/");
+  const cards = page.locator("main [data-hours] > div");
+  const footerDays = page.locator("footer [data-hours] li");
+  await expect(cards).toHaveCount(hours.days.length);
+  await expect(footerDays).toHaveCount(hours.days.length);
+
+  for (const [i, d] of hours.days.entries()) {
+    await expect(cards.nth(i).getByRole("heading")).toHaveText(d.day);
+    await expect(cards.nth(i)).toContainText(
+      d.notice
+        ? d.notice.replace(/<[^>]+>/g, "")
+        : `${d.open} - ${d.close} ${hours.timezone}`
+    );
+    await expect(footerDays.nth(i)).toContainText(
+      `${d.short} ${d.open}-${d.close}`
+    );
+  }
 });
